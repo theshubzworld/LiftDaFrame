@@ -582,11 +582,8 @@ app.whenReady().then(async () => {
 
   const icoBuf = buildICO(icoEntries);
   fs.writeFileSync(path.join(iconsDir, 'liftdaframe.ico'), icoBuf);
-  fs.writeFileSync(path.join(buildDir, 'icon.ico'), icoBuf);
 
-  // Sync public favicon/logo + docs assets
-  fs.copyFileSync(path.join(iconsDir, 'liftdaframe-64.png'), path.join(rootDir, 'public', 'favicon.png'));
-  fs.copyFileSync(path.join(iconsDir, 'liftdaframe-256.png'), path.join(rootDir, 'public', 'logo.png'));
+  // Sync docs assets
   fs.copyFileSync(svgPath, path.join(docsAssetsDir, 'mark.svg'));
   fs.copyFileSync(path.join(iconsDir, 'liftdaframe-256.png'), path.join(docsAssetsDir, 'icon-256.png'));
   fs.copyFileSync(path.join(iconsDir, 'liftdaframe-128.png'), path.join(docsAssetsDir, 'liftdaframe-icon-128.png'));

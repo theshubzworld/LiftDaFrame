@@ -48,20 +48,15 @@
 # Install dependencies
 npm install
 
-# Regenerate transparent no-box icons + 7-layer .ico + banner
-npm run icons
-
-# Run full build, invariant tests, and secret scan
-npm run release:check
-
-# Launch as Windows Electron desktop app
+# Build & launch as Windows Electron desktop app
 npm run electron:dev
+
+# Or run the local web studio (http://localhost:3005)
+npm run build && npm start
 
 # Build Windows x64 NSIS Installer (release/LiftDaFrame-Setup-<version>.exe)
 npm run package:win
 ```
-
-Or run the local web studio directly via `Launch_LiftDaFrame.bat` (opens `http://localhost:3005`).
 
 > **Windows SmartScreen Note:** Release builds are currently unsigned open-source binaries. On first launch, Windows SmartScreen may show *"Windows protected your PC"* — click **More info → Run anyway**, or verify and build directly from source above.
 
@@ -78,7 +73,6 @@ LiftDaFrame/
 │   ├── icons/                     # Transparent no-box SVG mark, 16..512 PNGs, 7-layer liftdaframe.ico
 │   └── brand/                     # Wordmark logo & 1200x630 Neo-Editorial banner
 ├── scripts/generate-icons.mjs     # Headless Electron Chromium icon & banner generator
-├── tests/                         # Brand/packaging invariants + git secret scanner
 ├── docs/                          # Unified 4-theme Neo-Editorial GitHub Pages website
 └── engine/                        # Local RIFE, NVIDIA Maxine, DLSS 5 NR & FFmpeg NVENC runtimes
 ```

@@ -15,6 +15,12 @@ output_settings.json
 engine/
 *.pyc
 
+# Internal / Local-only Clutter (excluded from public GitHub repo)
+tests/
+AGENTS.md
+build/
+*.bat
+
 # Environment & Secrets
 .env
 .env.*

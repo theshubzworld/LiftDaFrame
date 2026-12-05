@@ -23,9 +23,6 @@
     "build": "tsc && vite build",
     "preview": "vite preview --port 3005",
     "icons": "node scripts/generate-icons.mjs",
-    "test": "node --test tests/*.test.mjs",
-    "test:secrets": "node tests/secret-scan.mjs",
-    "release:check": "npm run build && npm test && npm run test:secrets",
     "electron:dev": "npm run build && electron .",
     "electron:pack": "npm run build && electron-builder --win --dir",
     "electron:build": "npm run build && electron-builder --win nsis",
@@ -54,8 +51,7 @@
     "productName": "LiftDaFrame",
     "copyright": "Copyright © 2026 Shubz World",
     "directories": {
-      "output": "release",
-      "buildResources": "build"
+      "output": "release"
     },
     "asar": true,
     "asarUnpack": [
