@@ -200,8 +200,8 @@ export const BatchProcessingModal: React.FC<BatchProcessingModalProps> = ({
       style={{
         position: 'fixed',
         inset: 0,
-        backgroundColor: 'rgba(4, 7, 14, 0.85)',
-        backdropFilter: 'blur(16px)',
+        backgroundColor: 'rgba(8, 9, 11, 0.72)',
+        backdropFilter: 'blur(8px)',
         zIndex: 99999,
         display: 'flex',
         alignItems: 'center',
@@ -242,7 +242,7 @@ export const BatchProcessingModal: React.FC<BatchProcessingModalProps> = ({
                 width: '36px',
                 height: '36px',
                 borderRadius: '10px',
-                backgroundColor: 'rgba(124, 92, 255, 0.14)',
+                backgroundColor: 'var(--primary-soft)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
@@ -329,8 +329,8 @@ export const BatchProcessingModal: React.FC<BatchProcessingModalProps> = ({
                       outline: 'none'
                     }}
                   >
-                    <option value="dlssg">⚡ DLSS Frame Gen (NVOF)</option>
-                    <option value="rife">🎞️ RIFE Optical Flow</option>
+                    <option value="dlssg">DLSS Frame Gen (NVOF)</option>
+                    <option value="rife">RIFE Optical Flow</option>
                   </select>
                 </div>
 
@@ -405,8 +405,8 @@ export const BatchProcessingModal: React.FC<BatchProcessingModalProps> = ({
                       outline: 'none'
                     }}
                   >
-                    <option value="ngx_vsr">🚀 NGX VSR v1.1</option>
-                    <option value="maxine">⚡ Maxine VSR</option>
+                    <option value="ngx_vsr">NGX VSR v1.1</option>
+                    <option value="maxine">Maxine VSR</option>
                   </select>
                 </div>
 
@@ -532,7 +532,7 @@ export const BatchProcessingModal: React.FC<BatchProcessingModalProps> = ({
                   gap: '12px',
                   padding: '8px 12px',
                   borderRadius: '10px',
-                  backgroundColor: idx === activeItemIndex ? 'rgba(124, 92, 255, 0.08)' : 'var(--surface-2)',
+                  backgroundColor: idx === activeItemIndex ? 'var(--primary-soft)' : 'var(--surface-2)',
                   border: idx === activeItemIndex ? '1px solid var(--primary)' : '1px solid var(--border)',
                   transition: 'all 0.15s ease'
                 }}

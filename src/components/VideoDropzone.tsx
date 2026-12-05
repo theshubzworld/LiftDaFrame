@@ -133,20 +133,7 @@ export const VideoDropzone: React.FC<VideoDropzoneProps> = ({
           <Film size={14} color="var(--primary)" />
           <span style={{ fontSize: '0.78rem', fontWeight: 800, color: 'var(--text)' }}>Source Video</span>
           {reusedSource && !selectedFile && (
-            <span
-              style={{
-                fontSize: '0.58rem',
-                fontWeight: 800,
-                color: 'var(--cyan)',
-                backgroundColor: 'rgba(34, 211, 238, 0.12)',
-                border: '1px solid rgba(34, 211, 238, 0.28)',
-                borderRadius: '4px',
-                padding: '1px 5px',
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '3px'
-              }}
-            >
+            <span className="badge badge-indigo" style={{ fontSize: '0.58rem', padding: '1px 5px' }}>
               <Repeat size={9} /> REUSED
             </span>
           )}
@@ -157,10 +144,10 @@ export const VideoDropzone: React.FC<VideoDropzoneProps> = ({
               type="button"
               onClick={() => setShowInfo(prev => !prev)}
               style={{
-                background: showInfo ? 'rgba(34, 211, 238, 0.18)' : 'var(--surface-input)',
-                border: showInfo ? '1px solid var(--cyan)' : '1px solid var(--border)',
-                borderRadius: '4px',
-                color: showInfo ? 'var(--cyan)' : 'var(--text-secondary)',
+                background: showInfo ? 'var(--primary-soft)' : 'var(--surface-input)',
+                border: showInfo ? '1px solid var(--primary-border)' : '1px solid var(--border)',
+                borderRadius: '5px',
+                color: showInfo ? 'var(--primary)' : 'var(--text-secondary)',
                 fontSize: '0.66rem',
                 fontWeight: 700,
                 padding: '2px 6px',

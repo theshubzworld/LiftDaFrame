@@ -215,7 +215,7 @@ export const TelemetryDock: React.FC<TelemetryDockProps> = ({ currentJob }) => {
                 </div>
               </div>
 
-              <div style={{ width: '100%', height: '3px', backgroundColor: 'rgba(255,255,255,0.06)', borderRadius: '2px', overflow: 'hidden' }}>
+              <div style={{ width: '100%', height: '3px', backgroundColor: 'var(--border)', borderRadius: '2px', overflow: 'hidden' }}>
                 <div
                   style={{
                     height: '100%',

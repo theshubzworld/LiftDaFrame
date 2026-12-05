@@ -24,7 +24,7 @@ export const ShortcutsModal: React.FC<ShortcutsModalProps> = ({ isOpen, onClose 
       style={{
         position: 'fixed',
         inset: 0,
-        backgroundColor: 'rgba(4, 7, 14, 0.82)',
+        backgroundColor: 'rgba(8, 9, 11, 0.72)',
         backdropFilter: 'blur(16px)',
         zIndex: 99999,
         display: 'flex',
@@ -54,7 +54,7 @@ export const ShortcutsModal: React.FC<ShortcutsModalProps> = ({ isOpen, onClose 
                 width: '36px',
                 height: '36px',
                 borderRadius: '10px',
-                backgroundColor: 'rgba(124, 92, 255, 0.14)',
+                backgroundColor: 'var(--primary-soft)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',

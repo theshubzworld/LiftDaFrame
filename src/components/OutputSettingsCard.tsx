@@ -329,7 +329,7 @@ export const OutputSettingsCard: React.FC = () => {
                   style={{
                     padding: '3px 9px',
                     borderRadius: '5px',
-                    background: currentBrowsePath.toUpperCase().startsWith(drv.toUpperCase()) ? 'var(--accent-gradient)' : 'rgba(255,255,255,0.06)',
+                    background: currentBrowsePath.toUpperCase().startsWith(drv.toUpperCase()) ? 'var(--primary)' : 'var(--surface-2)',
                     color: '#fff',
                     border: '1px solid var(--border)',
                     fontSize: '0.72rem',
@@ -394,7 +394,7 @@ export const OutputSettingsCard: React.FC = () => {
                       key={folderName}
                       onClick={() => browseToPath(fullChildPath)}
                       style={{ padding: '8px 12px', borderRadius: '7px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', cursor: 'pointer', background: 'var(--surface-2)', border: '1px solid var(--border)', transition: 'all 0.12s ease' }}
-                      onMouseEnter={(e) => { e.currentTarget.style.background = 'rgba(124,92,255,0.15)'; e.currentTarget.style.borderColor = 'var(--primary)'; }}
+                      onMouseEnter={(e) => { e.currentTarget.style.background = 'var(--primary-soft)'; e.currentTarget.style.borderColor = 'var(--primary)'; }}
                       onMouseLeave={(e) => { e.currentTarget.style.background = 'var(--surface-2)'; e.currentTarget.style.borderColor = 'var(--border)'; }}
                     >
                       <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>

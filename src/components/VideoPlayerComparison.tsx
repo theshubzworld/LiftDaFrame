@@ -21,25 +21,25 @@ const QUICK_EXPORT_PRESETS: Array<{
 }> = [
   {
     id: 'instagram',
-    title: '📱 Instagram / TikTok Reels',
+    title: 'Instagram / TikTok Reels',
     sub: '1080p · 60fps · H.264 8-bit SDR · ~12 Mbps',
     badge: 'IG / TT'
   },
   {
     id: 'youtube',
-    title: '▶️ YouTube / Shorts 4K',
+    title: 'YouTube / Shorts 4K',
     sub: '4K max · 60fps · ~35 Mbps · HDR10 OK',
     badge: 'YT 4K'
   },
   {
     id: 'optimized',
-    title: '📦 Optimized Size (Full Res & FPS)',
-    sub: 'Keep original res/FPS · NVENC CQ 21 (~85% smaller)',
+    title: 'Optimized Size (Full Res & FPS)',
+    sub: 'Keep original res/FPS · NVENC CQ 21',
     badge: 'Opt'
   },
   {
     id: 'compact',
-    title: '💬 Compact Share (WhatsApp / Discord)',
+    title: 'Compact Share (WhatsApp / Discord)',
     sub: '1080p · 60fps · H.264 SDR · ~6 Mbps',
     badge: 'Small'
   }
@@ -584,7 +584,7 @@ export const VideoPlayerComparison: React.FC<VideoPlayerComparisonProps> = ({
               fontWeight: 700,
               color: showInfoPopover ? 'var(--primary)' : 'var(--text-secondary)',
               borderColor: showInfoPopover ? 'var(--primary)' : undefined,
-              background: showInfoPopover ? 'rgba(124, 92, 255, 0.14)' : undefined
+              background: showInfoPopover ? 'var(--primary-soft)' : undefined
             }}
             title="Inspect Source vs Rendered Video Info (Resolution, FPS, Codec, HDR, Bitrate)"
           >
@@ -608,7 +608,7 @@ export const VideoPlayerComparison: React.FC<VideoPlayerComparisonProps> = ({
               title="Load this rendered video into Source Video for another AI pass (Alt+S)"
             >
               <Repeat size={12} />
-              <span>Use as Source</span>
+              <span>Reuse</span>
             </button>
           )}
 
@@ -625,7 +625,7 @@ export const VideoPlayerComparison: React.FC<VideoPlayerComparisonProps> = ({
                 fontWeight: 700,
                 color: exportingPreset ? 'var(--warning)' : 'var(--text)',
                 borderColor: showExportMenu || exportingPreset ? 'var(--primary)' : 'var(--border-strong)',
-                background: showExportMenu ? 'rgba(124, 92, 255, 0.14)' : undefined,
+                background: showExportMenu ? 'var(--primary-soft)' : undefined,
                 cursor: exportingPreset ? 'wait' : 'pointer'
               }}
               title="Fast NVENC export for Instagram, TikTok, YouTube 4K, or smaller file size (2–3s)"
@@ -638,7 +638,7 @@ export const VideoPlayerComparison: React.FC<VideoPlayerComparisonProps> = ({
               ) : (
                 <>
                   <Share2 size={12} />
-                  <span>Export Preset</span>
+                  <span>Export</span>
                   <ChevronDown size={11} />
                 </>
               )}
@@ -689,7 +689,7 @@ export const VideoPlayerComparison: React.FC<VideoPlayerComparisonProps> = ({
                         gap: '8px',
                         transition: 'background 0.12s ease'
                       }}
-                      onMouseEnter={e => (e.currentTarget.style.background = 'rgba(124,92,255,0.12)')}
+                      onMouseEnter={e => (e.currentTarget.style.background = 'var(--primary-soft)')}
                       onMouseLeave={e => (e.currentTarget.style.background = 'transparent')}
                     >
                       <div style={{ minWidth: 0 }}>
@@ -709,19 +709,20 @@ export const VideoPlayerComparison: React.FC<VideoPlayerComparisonProps> = ({
           {/* Download Button */}
           <a
             href={safeOutputUrl}
-            download={outputName || 'remastered-video.mp4'}
+            download={outputName || 'liftdaframe-remastered.mp4'}
             className="glow-btn"
             style={{
-              padding: '5px 11px',
-              fontSize: '0.74rem',
+              padding: '5px 10px',
+              fontSize: '0.72rem',
               textDecoration: 'none',
               display: 'inline-flex',
               alignItems: 'center',
-              gap: '4px'
+              gap: '4px',
+              whiteSpace: 'nowrap'
             }}
           >
             <Download size={12} />
-            {targetFps ? `Download ${targetFps}FPS` : 'Download MP4'}
+            Save MP4
           </a>
         </div>
       </div>
@@ -927,7 +928,7 @@ export const VideoPlayerComparison: React.FC<VideoPlayerComparisonProps> = ({
               width: '2px',
               backgroundColor: '#ffffff',
               transform: 'translateX(-50%)',
-              boxShadow: '0 0 14px var(--primary), 0 0 2px rgba(255,255,255,0.9)',
+              boxShadow: '0 0 0 1px rgba(24, 25, 32, 0.65)',
               pointerEvents: 'none',
               zIndex: 9
             }}
@@ -971,7 +972,7 @@ export const VideoPlayerComparison: React.FC<VideoPlayerComparisonProps> = ({
           <button
             type="button"
             onClick={() => setShowInfoPopover(prev => !prev)}
-            style={{ position: 'absolute', top: '8px', right: '8px', background: 'rgba(124,92,255,0.88)', color: '#fff', padding: '3px 7px', borderRadius: '5px', fontSize: '0.64rem', fontWeight: 800, border: '1px solid rgba(255,255,255,0.2)', boxShadow: '0 0 10px rgba(124,92,255,0.4)', display: 'inline-flex', alignItems: 'center', gap: '4px', cursor: 'pointer', zIndex: 12 }}
+            style={{ position: 'absolute', top: '8px', right: '8px', background: '#7c3aed', color: '#ffffff', padding: '3px 8px', borderRadius: '5px', fontSize: '0.64rem', fontWeight: 800, border: '1px solid rgba(255,255,255,0.18)', display: 'inline-flex', alignItems: 'center', gap: '4px', cursor: 'pointer', zIndex: 12 }}
             title="Click to inspect Source vs Rendered video specs"
           >
             <span>{outInfo?.width ? `${outInfo.width}×${outInfo.height}` : remasteredBadgeLabel}{outInfo?.fps ? ` · ${outInfo.fps}fps` : ''}{outInfo?.isHdr ? ' · HDR' : ''}</span>
@@ -1108,15 +1109,14 @@ export const VideoPlayerComparison: React.FC<VideoPlayerComparisonProps> = ({
                   position: 'absolute',
                   top: '8px',
                   right: '8px',
-                  background: 'rgba(124, 92, 255, 0.88)',
+                  background: '#7c3aed',
                   backdropFilter: 'blur(8px)',
-                  color: '#fff',
-                  padding: '3px 7px',
+                  color: '#ffffff',
+                  padding: '3px 8px',
                   borderRadius: '5px',
                   fontSize: '0.64rem',
                   fontWeight: 800,
-                  border: '1px solid rgba(255,255,255,0.2)',
-                  boxShadow: '0 0 10px rgba(124, 92, 255, 0.4)',
+                  border: '1px solid rgba(255,255,255,0.18)',
                   display: 'inline-flex',
                   alignItems: 'center',
                   gap: '4px',

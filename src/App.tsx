@@ -11,7 +11,6 @@ import { ShortcutsModal } from './components/ShortcutsModal';
 import { BatchProcessingModal } from './components/BatchProcessingModal';
 import { JobProgress, VideoOptions, ToastMessage, VideoEnginesStatus } from './types';
 import { getCleanMediaUrl, formatHistoryTitle } from './utils/historyHelpers';
-import { Sparkles } from 'lucide-react';
 
 let toastIdCounter = 0;
 
@@ -451,36 +450,46 @@ export const App: React.FC = () => {
                 justifyContent: 'center',
                 flex: 1,
                 minHeight: '340px',
-                gap: '14px',
+                gap: '16px',
                 textAlign: 'center',
-                padding: '30px 24px'
+                padding: '32px 24px',
+                backgroundColor: 'var(--canvas-bg)',
+                borderColor: 'var(--border)'
               }}
             >
-              <div
+              <img
+                src="/icons/liftdaframe-mark.svg"
+                alt="LiftDaFrame"
                 style={{
-                  width: '64px',
-                  height: '64px',
-                  borderRadius: '18px',
-                  background: 'rgba(124,92,255,0.1)',
-                  border: '1px solid rgba(124,92,255,0.2)',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center'
+                  width: '62px',
+                  height: '62px',
+                  objectFit: 'contain',
+                  display: 'block'
                 }}
-              >
-                <Sparkles size={30} color="var(--primary)" style={{ opacity: 0.7 }} />
-              </div>
+              />
               <div>
-                <div style={{ fontSize: '1.05rem', fontWeight: 800, color: 'var(--text)', marginBottom: '7px' }}>
-                  LiftDaFrame Studio
+                <div style={{ fontSize: '1.08rem', fontWeight: 800, color: '#f1f3f5', letterSpacing: '-0.3px', marginBottom: '6px' }}>
+                  LiftDa<span style={{ color: '#a78bfa' }}>Frame</span> Cinema Stage
                 </div>
-                <p style={{ fontSize: '0.8rem', color: 'var(--text-muted)', maxWidth: '390px', lineHeight: 1.55 }}>
-                  Load a video or GIF to synthesize smooth 60 / 120 FPS motion with RIFE optical flow, upscale to 4K via NVIDIA Maxine RTX Tensor Cores, or reconstruct detail with DLSS 5 Neural Rendering.
+                <p style={{ fontSize: '0.79rem', color: '#9aa0ac', maxWidth: '400px', lineHeight: 1.55 }}>
+                  Drop a video or GIF on the left rail to synthesize smooth 60 / 120 FPS motion, upscale to 4K via RTX Tensor Cores, or run DLSS 5 Neural Rendering — 100% locally.
                 </p>
               </div>
               <div style={{ display: 'flex', gap: '6px', flexWrap: 'wrap', justifyContent: 'center' }}>
-                {['Drag & Drop', 'RIFE 60/120 FPS', 'RTX Tensor VSR', 'DLSS 5 NR', 'Zero Audio Drift'].map(tag => (
-                  <span key={tag} style={{ fontSize: '0.7rem', padding: '3px 8px', borderRadius: '5px', backgroundColor: 'rgba(255,255,255,0.04)', border: '1px solid var(--border)', color: 'var(--text-dim)', fontWeight: 600 }}>
+                {['RIFE 60/120 FPS', 'RTX VSR 4K', 'DLSS 5 NR', 'Dual AI Pipeline', 'Zero Audio Drift'].map(tag => (
+                  <span
+                    key={tag}
+                    className="mono"
+                    style={{
+                      fontSize: '0.67rem',
+                      padding: '3px 8px',
+                      borderRadius: '5px',
+                      backgroundColor: 'rgba(255, 255, 255, 0.05)',
+                      border: '1px solid rgba(255, 255, 255, 0.11)',
+                      color: '#cbd5e1',
+                      fontWeight: 600
+                    }}
+                  >
                     {tag}
                   </span>
                 ))}
