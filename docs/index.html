@@ -1,0 +1,895 @@
+<!doctype html>
+<html lang="en" data-theme="paper">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LiftDaFrame — Free Local-First 120 FPS &amp; 4K RTX Video AI Studio</title>
+    <meta
+      name="description"
+      content="Smooth. Upscale. Remaster. Free, open-source Windows 10/11 video AI studio for 60/120 FPS RIFE optical flow, NVIDIA Maxine RTX 4K Super-Resolution, DLSS 5 neural rendering, and NVENC hardware encoding."
+    />
+    <meta name="author" content="Shubz World (@theshubzworld)" />
+    <link rel="icon" type="image/svg+xml" href="./assets/mark.svg" />
+    <link rel="icon" type="image/png" href="./assets/icon-256.png" />
+
+    <!-- Open Graph / Social Preview -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://theshubzworld.github.io/LiftDaFrame/" />
+    <meta property="og:title" content="LiftDaFrame — Free Local-First 120 FPS &amp; 4K RTX Video AI Studio" />
+    <meta
+      property="og:description"
+      content="60/120 FPS RIFE frame synthesis, NVIDIA Maxine RTX 4K VSR, DLSS 5 neural rendering, Dual AI pipeline, 4 Studio Themes, and zero cloud subscriptions. Apache 2.0."
+    />
+    <meta property="og:image" content="https://theshubzworld.github.io/LiftDaFrame/assets/og-banner.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="LiftDaFrame — Local-First 120 FPS &amp; 4K Video AI Studio" />
+    <meta name="twitter:image" content="https://theshubzworld.github.io/LiftDaFrame/assets/og-banner.png" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css?v=1" />
+  </head>
+  <body>
+    <div class="clapper-ribbon" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <div class="container nav-inner">
+        <a href="#top" class="brand" aria-label="LiftDaFrame Home">
+          <img src="./assets/mark.svg" alt="" class="brand-mark" width="36" height="36" />
+          <span>LiftDa<span class="brand-accent">Frame</span></span>
+        </a>
+
+        <nav class="nav-links" aria-label="Primary">
+          <a href="#features">Features</a>
+          <a href="#studio-look">Themes</a>
+          <a href="#engines">Engines</a>
+          <a href="#compare">Compare</a>
+          <a href="#releases">Build</a>
+          <a href="#more-apps">More Apps</a>
+        </nav>
+
+        <div class="nav-actions">
+          <div class="theme-switcher" role="group" aria-label="Studio Theme Switcher">
+            <button type="button" class="theme-dot active" data-set-theme="paper" title="Warm Paper theme"></button>
+            <button type="button" class="theme-dot" data-set-theme="matcha" title="Matcha Cream theme"></button>
+            <button type="button" class="theme-dot" data-set-theme="dark" title="Carbon Dark theme"></button>
+            <button type="button" class="theme-dot" data-set-theme="espresso" title="Midnight Espresso theme"></button>
+          </div>
+          <a
+            href="https://github.com/theshubzworld/LiftDaFrame"
+            target="_blank"
+            rel="noopener"
+            class="btn btn-secondary btn-sm"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path
+                d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55v-1.94c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.07.78 2.15v3.19c0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"
+              />
+            </svg>
+            <span class="btn-text-hide">GitHub</span>
+          </a>
+          <a
+            data-download-exe
+            href="https://github.com/theshubzworld/LiftDaFrame/releases"
+            class="btn btn-primary btn-sm"
+          >
+            Get App <span class="btn-text-hide" data-latest-version>v1.0.0</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <!-- HERO -->
+      <section class="hero">
+        <div class="container hero-grid">
+          <div>
+            <div class="eyebrow">
+              <span class="rec-dot" aria-hidden="true"></span>
+              Local-First Video AI Studio · Windows 10 / 11
+            </div>
+            <h1>
+              Smooth. Upscale.<br />
+              <span class="accent">Remaster.</span>
+            </h1>
+            <p class="hero-sub">
+              A free, open-source Windows video AI workstation powered by <strong>RIFE 60/120 FPS</strong> optical
+              flow, <strong>NVIDIA Maxine RTX 4K Super-Resolution</strong>, and <strong>DLSS 5 Neural Rendering</strong>
+              — 100% local on your GPU, zero watermarks, zero cloud fees.
+            </p>
+
+            <div class="hero-cta-row">
+              <a
+                data-download-exe
+                href="https://github.com/theshubzworld/LiftDaFrame/releases"
+                class="btn btn-primary btn-lg"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="7 10 12 15 17 10" />
+                  <line x1="12" y1="15" x2="12" y2="3" />
+                </svg>
+                <span data-download-label>Download / Releases</span>
+              </a>
+              <a
+                href="https://github.com/theshubzworld/LiftDaFrame"
+                target="_blank"
+                rel="noopener"
+                class="btn btn-secondary btn-lg"
+              >
+                View Source
+              </a>
+            </div>
+
+            <div class="release-meta">
+              <span class="meta-pill">Version: <strong data-latest-version>v1.0.0</strong></span>
+              <span class="meta-pill">GPU: <strong>NVIDIA RTX · Vulkan</strong></span>
+              <span class="meta-pill">License: <strong>Apache 2.0</strong></span>
+              <span class="meta-pill">Account: <strong>None required</strong></span>
+            </div>
+
+            <p class="smartscreen-note">
+              Unsigned open-source installer: if Windows SmartScreen prompts on first run, click
+              <strong>More info → Run anyway</strong>, or build locally from source with
+              <code>npm install &amp;&amp; npm run package:win</code>.
+            </p>
+          </div>
+
+          <!-- Interactive Studio Monitor with Draggable Before/After Split-Wipe -->
+          <div class="monitor-wrap">
+            <div class="studio-monitor" aria-label="Interactive LiftDaFrame Comparison Monitor Preview">
+              <div class="monitor-chrome">
+                <div class="traffic-lights" aria-hidden="true">
+                  <span></span><span></span><span></span>
+                </div>
+                <div class="monitor-title" id="monitor-title">LiftDaFrame · 120 FPS · 4K RTX + DLSS 5</div>
+              </div>
+
+              <div class="cinema-viewport" id="cinema-viewport" style="--wipe: 52%;">
+                <!-- Before Layer -->
+                <div class="cinema-layer cinema-before">
+                  <div class="cinema-scene-art"></div>
+                  <div class="cinema-subject">
+                    <div class="cinema-subject-title" id="before-headline">Dual AI: 120 FPS + RTX 4K</div>
+                    <div class="cinema-subject-sub" id="before-sub">Drag the divider to compare soft 30fps 720p input against neural 4K 120fps output.</div>
+                  </div>
+                </div>
+
+                <!-- After Layer (clipped by --wipe) -->
+                <div class="cinema-layer cinema-after" id="cinema-after">
+                  <div class="cinema-scene-art"></div>
+                  <div class="cinema-subject">
+                    <div class="cinema-subject-title" id="after-headline">Dual AI: 120 FPS + RTX 4K</div>
+                    <div class="cinema-subject-sub" id="after-sub">Drag the divider to compare soft 30fps 720p input against neural 4K 120fps output.</div>
+                  </div>
+                </div>
+
+                <span class="wipe-badge wipe-badge-left" id="wipe-badge-left">Before · 30 FPS · 720p</span>
+                <span class="wipe-badge wipe-badge-right" id="wipe-badge-right">After · 120 FPS · 4K RTX</span>
+
+                <div class="wipe-line" aria-hidden="true">
+                  <div class="wipe-knob">↔</div>
+                </div>
+
+                <div class="karaoke-pill" id="karaoke-pill">
+                  Every frame lifted to <span class="kw-hi">4K 120 FPS.</span>
+                </div>
+                <span class="wipe-hint">Drag to compare</span>
+              </div>
+
+              <!-- Mini Pipeline Track -->
+              <div class="mini-timeline" id="mini-timeline" style="--wipe: 52%;">
+                <div class="mini-playhead" aria-hidden="true"></div>
+                <div class="tl-row">
+                  <span class="tl-tag">P1</span>
+                  <div class="tl-lane">
+                    <div class="tl-clip tl-v1" style="flex: 1.55;">
+                      <span>RIFE v4.26 Optical Flow</span>
+                      <span class="tl-v1-ai" id="tl-badge">4× 120FPS</span>
+                    </div>
+                    <div class="tl-clip tl-v1" style="flex: 1;">
+                      <span>Zero Audio Drift</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="tl-row">
+                  <span class="tl-tag">P2</span>
+                  <div class="tl-lane">
+                    <div class="tl-clip tl-t1" style="flex: 1;">RTX VSR 4K Tensor</div>
+                    <div class="tl-clip tl-t1" style="flex: 1.05;">DLSS 5 Neural Detail</div>
+                    <div class="tl-clip tl-t1" style="flex: 0.72;">NVENC +faststart</div>
+                  </div>
+                </div>
+                <div class="tl-row">
+                  <span class="tl-tag">GPU</span>
+                  <div class="tl-lane">
+                    <div class="tl-a1" id="mini-waveform" aria-hidden="true"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="monitor-dock">
+                <div class="dock-tabs" role="tablist" aria-label="LiftDaFrame AI Engines">
+                  <button type="button" class="dock-tab active" data-mode="dual"><kbd>2×AI</kbd> Dual</button>
+                  <button type="button" class="dock-tab" data-mode="rife"><kbd>RIFE</kbd> 120 FPS</button>
+                  <button type="button" class="dock-tab" data-mode="vsr"><kbd>VSR</kbd> 4K RTX</button>
+                  <button type="button" class="dock-tab" data-mode="dlss5"><kbd>NGX</kbd> DLSS 5</button>
+                </div>
+                <div class="dock-status" id="dock-status">Dual AI · Compare Live</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- METRICS -->
+      <section class="metrics-strip" aria-label="Studio highlights">
+        <div class="container metrics-grid">
+          <div class="metric-card">
+            <div class="metric-val">120 <span class="accent">fps</span></div>
+            <div class="metric-label">RIFE Vulkan optical-flow synthesis</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val">4× <span class="accent">RTX</span></div>
+            <div class="metric-label">NVIDIA Maxine 4K Super-Resolution</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val">DLSS <span class="accent">5</span></div>
+            <div class="metric-label">NGX Feature 18 neural rendering</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val">5 <span class="accent">Models</span></div>
+            <div class="metric-label">RIFE v4.26, v4.6, Anime, HD &amp; UHD</div>
+          </div>
+          <div class="metric-card">
+            <div class="metric-val">$0 <span class="accent">/mo</span></div>
+            <div class="metric-label">100% local · Apache 2.0</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FEATURES -->
+      <section class="section" id="features">
+        <div class="container">
+          <div class="section-head">
+            <div class="section-kicker">Workstation Video AI · Zero Cloud</div>
+            <h2>Topaz-grade remastering powered straight by your local GPU.</h2>
+            <p>
+              Turn choppy 24/30 FPS clips and soft 720p/1080p footage into silky 120 FPS 4K masters using Vulkan
+              optical flow, RTX Tensor Cores, and NVENC — without uploading a single frame.
+            </p>
+          </div>
+
+          <div class="features-grid">
+            <article class="feature-card">
+              <div class="feature-icon-row">
+                <span class="feature-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                </span>
+                <span class="feature-tag">RIFE · 60 / 120 FPS</span>
+              </div>
+              <h3>RIFE Neural Frame Interpolation</h3>
+              <p>Synthesize silky intermediate motion frames via Vulkan GPU acceleration with zero audio desync.</p>
+              <ul class="feature-bullets">
+                <li>5 curated models: <code>v4.26</code>, <code>v4.6</code>, <code>Anime</code>, <code>HD</code> &amp; <code>UHD</code></li>
+                <li><code>2×</code> (60 FPS) and <code>4×</code> (120 FPS) target frame rates</li>
+                <li>Clean scene-change handling and exact stream muxing</li>
+              </ul>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon-row">
+                <span class="feature-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
+                </span>
+                <span class="feature-tag">Tensor Cores</span>
+              </div>
+              <h3>NVIDIA Maxine RTX 4K VSR</h3>
+              <p>Execute real-time Video Super-Resolution directly on RTX 20/30/40/50 Tensor Cores with artifact suppression.</p>
+              <ul class="feature-bullets">
+                <li><code>1.5×</code> HD, <code>2×</code> UHD &amp; <code>4×</code> 4K upscale multipliers</li>
+                <li>Selectable quality levels and optional TrueHDR path</li>
+                <li>De-blocks compressed social &amp; screen-capture footage</li>
+              </ul>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon-row">
+                <span class="feature-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z"/></svg>
+                </span>
+                <span class="feature-tag">NGX Feature 18</span>
+              </div>
+              <h3>DLSS 5 Neural Rendering</h3>
+              <p>Reconstruct fine skin, hair, fabric, and micro-structure using local NVIDIA NGX Feature 18 pipelines.</p>
+              <ul class="feature-bullets">
+                <li><code>Natural</code> &amp; <code>Cinematic</code> reconstruction styles</li>
+                <li>Fine sliders for Intensity, Local Tone, Structure &amp; Skin</li>
+                <li>1–4 refinement passes with optional Auto Masking</li>
+              </ul>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon-row">
+                <span class="feature-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="m17 5-5-3-5 3"/><path d="m17 19-5 3-5-3"/><path d="M2 12h20"/></svg>
+                </span>
+                <span class="feature-tag">FPS → 4K</span>
+              </div>
+              <h3>Dual AI Synergy Pipeline</h3>
+              <p>Chains optical-flow interpolation and super-resolution in the mathematically optimal order automatically.</p>
+              <ul class="feature-bullets">
+                <li><strong>Pass 1:</strong> RIFE 60/120 FPS at source resolution (fast &amp; clean)</li>
+                <li><strong>Pass 2:</strong> RTX VSR 4K or DLSS 5 NR on lifted frames</li>
+                <li>Real-time SSE progress telemetry &amp; clean process cancel</li>
+              </ul>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon-row">
+                <span class="feature-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                </span>
+                <span class="feature-tag">Batch + Compare</span>
+              </div>
+              <h3>Batch Queue &amp; Split-Wipe Compare</h3>
+              <p>Drop a whole folder of clips or GIFs for sequential overnight GPU runs, then inspect results side by side.</p>
+              <ul class="feature-bullets">
+                <li>Interactive Before/After video comparison player</li>
+                <li>Reuse any finished render as input for a second AI pass</li>
+                <li>Persistent render history drawer with atomic JSON saves</li>
+              </ul>
+            </article>
+
+            <article class="feature-card">
+              <div class="feature-icon-row">
+                <span class="feature-icon" aria-hidden="true">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                </span>
+                <span class="feature-tag">NVENC + 4 Themes</span>
+              </div>
+              <h3>NVENC Delivery &amp; 4 Cozy Themes</h3>
+              <p>Hardware-encoded MP4s with <code>+faststart</code> streaming metadata wrapped in Shubz World’s 4-theme UI.</p>
+              <ul class="feature-bullets">
+                <li>Delivery presets for Master, Reels/Shorts &amp; Optimized web</li>
+                <li>Carbon Dark, Midnight Espresso, Warm Paper &amp; Matcha</li>
+                <li>Originals untouched — custom output directory anytime</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- INTERACTIVE THEMES & PIPELINE PRESETS SHOWCASE -->
+      <section class="section" id="studio-look">
+        <div class="container">
+          <div class="showcase-panel">
+            <div>
+              <div class="section-kicker">4 Cozy Themes · Pipeline Presets</div>
+              <h2 style="margin: 0 0 10px; font-size: clamp(1.55rem, 2.6vw, 2.08rem); font-weight: 800; letter-spacing: -0.03em;">
+                Cozy workspace chrome — razor-sharp dark video viewport.
+              </h2>
+              <p style="margin: 0; color: var(--ink-muted); font-size: 0.94rem;">
+                Switch LiftDaFrame’s 4 live studio themes right on this page and preview its AI pipeline &amp; delivery
+                combinations:
+              </p>
+
+              <div class="control-group-label">1. Studio Theme (switches this page live)</div>
+              <div class="swatch-grid" id="theme-grid"></div>
+
+              <div class="control-group-label">2. AI Remaster Pipeline</div>
+              <div class="caption-pills" id="wash-pills"></div>
+
+              <div class="control-group-label">3. Delivery Export Preset</div>
+              <div class="caption-pills" id="caption-pills"></div>
+            </div>
+
+            <div class="grade-canvas">
+              <div class="grade-wash-overlay" id="grade-wash-overlay"></div>
+              <div class="grade-hud-top">
+                <span class="grade-pill" id="grade-theme-badge">Theme · Warm Paper</span>
+                <span class="grade-pill" id="grade-wash-badge">Pipeline · Dual AI</span>
+              </div>
+              <div class="grade-caption-stage">
+                <div class="grade-caption-preview style-karaoke" id="grade-caption-preview">
+                  120 FPS + 4K. <span>Zero Cloud.</span>
+                </div>
+              </div>
+              <div class="grade-hud-bottom">
+                <span>NVENC Hardware Encoder · +faststart</span>
+                <span style="color: #34d399; font-weight: 700;">100% Local GPU ✓</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ENGINES, MODELS & SHORTCUTS -->
+      <section class="section" id="engines">
+        <div class="container">
+          <div class="section-head">
+            <div class="section-kicker">Local AI Stack &amp; Shortcuts</div>
+            <h2>Curated local engines. Fast keyboard controls.</h2>
+            <p>Every model runs offline inside your local Windows engine directory with live GPU telemetry.</p>
+          </div>
+
+          <div class="shortcut-panel">
+            <div class="shortcut-tabs" role="tablist">
+              <button type="button" class="shortcut-tab active" data-tab="rife">RIFE Models (60/120 FPS)</button>
+              <button type="button" class="shortcut-tab" data-tab="upscale">RTX VSR &amp; DLSS 5 NR</button>
+              <button type="button" class="shortcut-tab" data-tab="keys">Studio Shortcuts</button>
+            </div>
+            <div class="shortcut-list" id="shortcut-list"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- COMPARISON -->
+      <section class="section" id="compare">
+        <div class="container">
+          <div class="section-head">
+            <div class="section-kicker">LiftDaFrame At A Glance</div>
+            <h2>No $299 license walls, no credit packs, no cloud uploads.</h2>
+          </div>
+
+          <div class="table-card">
+            <table class="compare-table">
+              <thead>
+                <tr>
+                  <th>Capability</th>
+                  <th class="col-shutdacut">LiftDaFrame</th>
+                  <th>Topaz Video AI</th>
+                  <th>Cloud AI Upscalers</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Price &amp; License</td>
+                  <td class="col-shutdacut">Free, Open Source (Apache 2.0)</td>
+                  <td>$299+ paid license / renewals</td>
+                  <td>Per-minute credits / monthly</td>
+                </tr>
+                <tr>
+                  <td>Privacy &amp; Account Login</td>
+                  <td class="col-shutdacut"><span class="check-yes">✓</span> 100% offline, zero login</td>
+                  <td>License activation required</td>
+                  <td><span class="check-no">✕</span> Footage uploaded to cloud</td>
+                </tr>
+                <tr>
+                  <td>RIFE 60/120 FPS Optical Flow (5 Models)</td>
+                  <td class="col-shutdacut"><span class="check-yes">✓</span> Built-in Vulkan GPU</td>
+                  <td>Proprietary Chronos/Apollo</td>
+                  <td>Slow server queues</td>
+                </tr>
+                <tr>
+                  <td>NVIDIA Maxine RTX VSR + DLSS 5 NR</td>
+                  <td class="col-shutdacut"><span class="check-yes">✓</span> Direct Tensor Core + NGX</td>
+                  <td><span class="check-no">✕</span> Not included</td>
+                  <td><span class="check-no">✕</span></td>
+                </tr>
+                <tr>
+                  <td>Dual AI Synergy (FPS → 4K) &amp; Batch Queue</td>
+                  <td class="col-shutdacut"><span class="check-yes">✓</span> Automated 2-pass pipeline</td>
+                  <td><span class="check-yes">✓</span></td>
+                  <td>Limited batching</td>
+                </tr>
+                <tr>
+                  <td>4 Cozy Studio Themes (Paper, Matcha, Dark, Espresso)</td>
+                  <td class="col-shutdacut"><span class="check-yes">✓</span> 4 built-in themes</td>
+                  <td><span class="check-no">✕</span> Dark only</td>
+                  <td><span class="check-no">✕</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- RELEASES & BUILD / PRIVACY -->
+      <section class="section" id="releases">
+        <div class="container trust-grid">
+          <div class="trust-card">
+            <div>
+              <div class="section-kicker">Latest Release · <span id="latest-date">Open Source on GitHub</span></div>
+              <h3>LiftDaFrame Studio <span data-latest-version>v1.0.0</span></h3>
+            </div>
+            <ul class="release-notes-list" id="latest-notes-list">
+              <li><strong>RIFE 60/120 FPS &amp; Maxine VSR Bundled:</strong> Works offline out of the box with 5 RIFE models (<code>v4.26</code>, <code>v4.6</code>, <code>Anime</code>, <code>HD</code>, <code>UHD</code>), Maxine RTX VSR &amp; NVENC.</li>
+              <li><strong>1-Click RTX NGX Pack (~453 MB):</strong> Optional in-app download (or offline <code>.zip</code>/folder import) unlocking DLSS 5 NR, NGX VSR v1.1 &amp; DLSS-FG — auto-shared with ShutDaCut!</li>
+              <li><strong>Dual AI Synergy + Batch Queue:</strong> Automated FPS → 4K chaining, interactive Before/After player, and atomic history persistence.</li>
+              <li><strong>4 Cozy Studio Themes:</strong> Transparent no-box icon kit, Royal Violet accent, and Carbon Dark / Espresso / Paper / Matcha themes.</li>
+            </ul>
+            <div style="display:flex; flex-wrap:wrap; gap:10px; align-items:center;">
+              <a
+                data-download-exe
+                href="https://github.com/theshubzworld/LiftDaFrame/releases/latest"
+                class="btn btn-primary btn-sm"
+              >
+                Download (<span data-latest-version>v1.0.0</span>)
+              </a>
+              <a
+                href="https://github.com/theshubzworld/LiftDaFrame/releases/download/ngx-engine-v1/LiftDaFrame-NGX-Engine.zip"
+                class="btn btn-secondary btn-sm"
+                title="Optional offline RTX NGX Pack (~453 MB) — import inside Video AI Engine card or auto-shared with ShutDaCut"
+              >
+                RTX NGX Pack (.zip)
+              </a>
+              <a
+                href="https://github.com/theshubzworld/LiftDaFrame"
+                target="_blank"
+                rel="noopener"
+                class="btn btn-secondary btn-sm"
+              >
+                Browse Repo
+              </a>
+              <span style="font-family:var(--font-mono); font-size:0.78rem; color:var(--ink-soft); margin-left:auto;">
+                Stars: <strong id="repo-stars" style="color:var(--ink);">—</strong>
+              </span>
+            </div>
+          </div>
+
+          <div class="trust-card">
+            <div>
+              <div class="section-kicker">Privacy &amp; Build From Source</div>
+              <h3>100% local GPU processing. Zero telemetry.</h3>
+            </div>
+            <p style="margin:0; font-size:0.91rem; color:var(--ink-muted);">
+              Your source videos, frames, and 4K exports stay strictly on your Windows machine. Inspect every line or
+              build the NSIS installer locally:
+            </p>
+            <pre class="code-block"><code>git clone https://github.com/theshubzworld/LiftDaFrame.git
+cd LiftDaFrame
+npm install
+npm run release:check   # build + tests + secret scan
+npm run package:win     # builds LiftDaFrame-Setup.exe</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- MORE APPS BY SHUBZ WORLD -->
+      <section class="section" id="more-apps" style="padding-top: 24px;">
+        <div class="container">
+          <div class="section-head" style="margin-bottom: 24px;">
+            <div class="section-kicker">More Apps by Shubz World</div>
+            <h2>Companion Windows creator tools built with the same local-first craft.</h2>
+          </div>
+
+          <div class="more-apps-stack">
+            <!-- ShutDaCut -->
+            <div class="more-app-card">
+              <div class="more-app-left">
+                <img
+                  src="./assets/shutdacut-icon-128.png"
+                  alt="ShutDaCut icon"
+                  class="more-app-icon"
+                  width="64"
+                  height="64"
+                />
+                <div class="more-app-info">
+                  <div class="more-app-title-row">
+                    <h3>ShutDaCut</h3>
+                    <span class="feature-tag">AI Video Editor · Windows 10 / 11</span>
+                    <span class="feature-tag" style="color: var(--emerald);">Zero Watermark</span>
+                  </div>
+                  <p>
+                    Free local-first Windows creator video editor with a 60fps multi-track timeline, Groq Whisper
+                    word-synced karaoke captions, Premiere-style Color &amp; WebAudio EQ, and NVENC export.
+                  </p>
+                  <div class="more-app-pills">
+                    <span>60fps Multi-Track</span>
+                    <span>Word-Synced Lyrics</span>
+                    <span>Live Color &amp; EQ</span>
+                  </div>
+                </div>
+              </div>
+              <div class="more-app-actions">
+                <a
+                  href="https://theshubzworld.github.io/ShutDaCut/"
+                  target="_blank"
+                  rel="noopener"
+                  class="btn btn-primary btn-sm"
+                >
+                  Visit ShutDaCut Website
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7" />
+                    <path d="M7 7h10v10" />
+                  </svg>
+                </a>
+                <a
+                  href="https://github.com/theshubzworld/ShutDaCut"
+                  target="_blank"
+                  rel="noopener"
+                  class="btn btn-secondary btn-sm"
+                >
+                  GitHub Repo
+                </a>
+              </div>
+            </div>
+
+            <!-- SliceRing -->
+            <div class="more-app-card">
+              <div class="more-app-left">
+                <img
+                  src="./assets/slicering-icon-128.png"
+                  alt="SliceRing icon"
+                  class="more-app-icon"
+                  width="64"
+                  height="64"
+                />
+                <div class="more-app-info">
+                  <div class="more-app-title-row">
+                    <h3>SliceRing</h3>
+                    <span class="feature-tag">Radial File Wheel · Windows 10 / 11</span>
+                    <span class="feature-tag" style="color: var(--emerald);">Live Exact-KB</span>
+                  </div>
+                  <p>
+                    Hold Space on any file in Explorer or Desktop and flick onto 35+ instant local actions — live
+                    exact-KB image compression with Hold-to-Compare, visual audio/video trimmer, clip partitioning,
+                    600 DPI PDF to PNG, and one-click safe Undo.
+                  </p>
+                  <div class="more-app-pills">
+                    <span>Hold Space Wheel</span>
+                    <span>Live Exact-KB Compressor</span>
+                    <span>5 Engines Bundled</span>
+                  </div>
+                </div>
+              </div>
+              <div class="more-app-actions">
+                <a
+                  href="https://theshubzworld.github.io/SliceRing/"
+                  target="_blank"
+                  rel="noopener"
+                  class="btn btn-primary btn-sm"
+                >
+                  Visit SliceRing Website
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7" />
+                    <path d="M7 7h10v10" />
+                  </svg>
+                </a>
+                <a
+                  href="https://github.com/theshubzworld/SliceRing"
+                  target="_blank"
+                  rel="noopener"
+                  class="btn btn-secondary btn-sm"
+                >
+                  GitHub Repo
+                </a>
+              </div>
+            </div>
+
+            <!-- Recordme -->
+            <div class="more-app-card">
+              <div class="more-app-left">
+                <img
+                  src="./assets/recordme-icon-128.png"
+                  alt="Recordme icon"
+                  class="more-app-icon"
+                  width="64"
+                  height="64"
+                />
+                <div class="more-app-info">
+                  <div class="more-app-title-row">
+                    <h3>Recordme</h3>
+                    <span class="feature-tag">Screen Recorder &amp; Snip · Windows 10 / 11</span>
+                    <span class="feature-tag" style="color: var(--emerald);">Offline OCR</span>
+                  </div>
+                  <p>
+                    System-tray Windows capture &amp; motion studio. 5 ms freeze-frame screenshots with Win32 auto
+                    window snap, 13-tool Paint Studio, 65 ms offline Windows OCR, and zero-drift 60fps auto-zoom screen
+                    recording.
+                  </p>
+                  <div class="more-app-pills">
+                    <span>Smart Auto-Zoom</span>
+                    <span>13 Paint Tools</span>
+                    <span>65 ms Offline OCR</span>
+                  </div>
+                </div>
+              </div>
+              <div class="more-app-actions">
+                <a
+                  href="https://theshubzworld.github.io/RecordME/"
+                  target="_blank"
+                  rel="noopener"
+                  class="btn btn-primary btn-sm"
+                >
+                  Visit Recordme Website
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7" />
+                    <path d="M7 7h10v10" />
+                  </svg>
+                </a>
+                <a
+                  href="https://github.com/theshubzworld/RecordME"
+                  target="_blank"
+                  rel="noopener"
+                  class="btn btn-secondary btn-sm"
+                >
+                  GitHub Repo
+                </a>
+              </div>
+            </div>
+
+            <!-- Owlio -->
+            <div class="more-app-card">
+              <div class="more-app-left">
+                <img
+                  src="./assets/owlio-icon-128.png"
+                  alt="Owlio icon"
+                  class="more-app-icon"
+                  width="64"
+                  height="64"
+                />
+                <div class="more-app-info">
+                  <div class="more-app-title-row">
+                    <h3>Owlio</h3>
+                    <span class="feature-tag">Voice Typing · Windows 10 / 11</span>
+                    <span class="feature-tag" style="color: var(--emerald);">100% Offline</span>
+                  </div>
+                  <p>
+                    Free, offline voice typing companion for any Windows app. Press a shortcut and speak naturally into
+                    VS Code, Slack, Notion, or any text box — powered by local Whisper, Bodhan Flex &amp; Parakeet TDT
+                    across 100+ languages including 27 Indian languages &amp; Hinglish.
+                  </p>
+                  <div class="more-app-pills">
+                    <span>Local CPU &amp; NVIDIA GPU</span>
+                    <span>100+ Languages + Hinglish</span>
+                    <span>No Account Required</span>
+                  </div>
+                </div>
+              </div>
+              <div class="more-app-actions">
+                <a
+                  href="https://theshubzworld.github.io/OwliO/"
+                  target="_blank"
+                  rel="noopener"
+                  class="btn btn-primary btn-sm"
+                >
+                  Visit Owlio Website
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7" />
+                    <path d="M7 7h10v10" />
+                  </svg>
+                </a>
+                <a
+                  href="https://github.com/theshubzworld/OwliO"
+                  target="_blank"
+                  rel="noopener"
+                  class="btn btn-secondary btn-sm"
+                >
+                  GitHub Repo
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- BOTTOM CTA -->
+      <section class="section" style="padding-top: 24px;">
+        <div class="container">
+          <div class="cta-banner">
+            <div>
+              <h2>Ready to lift your footage to 4K 120 FPS?</h2>
+              <p>Run LiftDaFrame locally on Windows. Drop your clips, pick RIFE + RTX VSR or DLSS 5, and compare live.</p>
+            </div>
+            <div style="display:flex; gap:12px; flex-wrap:wrap;">
+              <a
+                data-download-exe
+                href="https://github.com/theshubzworld/LiftDaFrame/releases"
+                class="btn btn-primary btn-lg"
+              >
+                Get LiftDaFrame <span data-latest-version>v1.0.0</span>
+              </a>
+              <a
+                href="https://buymeacoffee.com/shubzworld"
+                target="_blank"
+                rel="noopener"
+                class="btn btn-lg"
+                style="background:#ffdd00; color:#181920; border-color:#181920; box-shadow:3px 3px 0 #181920;"
+              >
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M17 8h1a4 4 0 1 1 0 8h-1" />
+                  <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z" />
+                  <line x1="6" y1="2" x2="6" y2="4" />
+                  <line x1="10" y1="2" x2="10" y2="4" />
+                  <line x1="14" y1="2" x2="14" y2="4" />
+                </svg>
+                Buy Me a Coffee
+              </a>
+              <a
+                href="https://github.com/theshubzworld/LiftDaFrame"
+                target="_blank"
+                rel="noopener"
+                class="btn btn-secondary btn-lg"
+                style="background:#1d1f29; color:#fffdf9; border-color:rgba(255,255,255,0.22);"
+              >
+                Star on GitHub
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-inner">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <img src="./assets/mark.svg" alt="" width="24" height="24" />
+            <span><strong>LiftDaFrame Studio</strong> · Apache 2.0 · Windows 10 / 11</span>
+          </div>
+          <div class="footer-links">
+            <a href="https://github.com/theshubzworld/LiftDaFrame" target="_blank" rel="noopener">Repository</a>
+            <a href="https://github.com/theshubzworld/LiftDaFrame/releases" target="_blank" rel="noopener">Releases</a>
+            <a href="https://github.com/theshubzworld/LiftDaFrame/blob/main/LICENSE" target="_blank" rel="noopener">Apache 2.0</a>
+            <a href="https://buymeacoffee.com/shubzworld" target="_blank" rel="noopener">Support ☕</a>
+            <a href="https://github.com/theshubzworld/LiftDaFrame/issues" target="_blank" rel="noopener">Report Issue</a>
+          </div>
+        </div>
+
+        <div class="footer-maker">
+          <div class="maker-id">
+            <img
+              src="https://avatars.githubusercontent.com/u/176368083?v=4&s=64"
+              alt="Shubz World"
+              class="maker-avatar"
+              width="28"
+              height="28"
+              loading="lazy"
+            />
+            <span>Built by <strong>Shubz World</strong></span>
+          </div>
+          <div class="maker-socials">
+            <a href="https://buymeacoffee.com/shubzworld" target="_blank" rel="noopener" class="social-pill social-pill-coffee" aria-label="Buy Me a Coffee shubzworld">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M17 8h1a4 4 0 1 1 0 8h-1" />
+                <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z" />
+                <line x1="6" y1="2" x2="6" y2="4" />
+                <line x1="10" y1="2" x2="10" y2="4" />
+                <line x1="14" y1="2" x2="14" y2="4" />
+              </svg>
+              Buy Me a Coffee
+            </a>
+            <a href="https://theinstadna.com" target="_blank" rel="noopener" class="social-pill" aria-label="Website theinstadna.com">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10" />
+                <line x1="2" y1="12" x2="22" y2="12" />
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+              </svg>
+              theinstadna.com
+            </a>
+            <a href="https://github.com/theshubzworld" target="_blank" rel="noopener" class="social-pill" aria-label="GitHub @theshubzworld">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55v-1.94c-3.2.7-3.87-1.54-3.87-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.79 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.07.78 2.15v3.19c0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+              </svg>
+              @theshubzworld
+            </a>
+            <a href="https://instagram.com/theinstadna" target="_blank" rel="noopener" class="social-pill" aria-label="Instagram @theinstadna">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+              </svg>
+              @theinstadna
+            </a>
+            <a href="https://instagram.com/shubz.ai.labs" target="_blank" rel="noopener" class="social-pill" aria-label="Instagram @shubz.ai.labs">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+              </svg>
+              @shubz.ai.labs
+            </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script src="./app.js?v=1"></script>
+  </body>
+</html>

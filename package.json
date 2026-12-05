@@ -1,0 +1,125 @@
+{
+  "name": "liftdaframe",
+  "private": true,
+  "version": "1.0.0",
+  "description": "LiftDaFrame — 120 FPS Frame Synthesis, 4K RTX Super-Resolution & DLSS 5 Studio",
+  "author": {
+    "name": "Shubz World",
+    "url": "https://github.com/theshubzworld"
+  },
+  "funding": "https://buymeacoffee.com/shubzworld",
+  "license": "Apache-2.0",
+  "homepage": "https://theshubzworld.github.io/LiftDaFrame/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/theshubzworld/LiftDaFrame.git"
+  },
+  "type": "module",
+  "main": "electron/main.mjs",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js --dev",
+    "dev:frontend": "vite --port 3005",
+    "build": "tsc && vite build",
+    "preview": "vite preview --port 3005",
+    "icons": "node scripts/generate-icons.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "test:secrets": "node tests/secret-scan.mjs",
+    "release:check": "npm run build && npm test && npm run test:secrets",
+    "electron:dev": "npm run build && electron .",
+    "electron:pack": "npm run build && electron-builder --win --dir",
+    "electron:build": "npm run build && electron-builder --win nsis",
+    "package:win": "npm run build && electron-builder --win nsis"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2",
+    "lucide-react": "^0.468.0",
+    "multer": "^1.4.5-lts.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "electron": "^45.5.0",
+    "electron-builder": "^26.18.0",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.3"
+  },
+  "build": {
+    "appId": "com.liftdaframe.studio",
+    "productName": "LiftDaFrame",
+    "copyright": "Copyright © 2026 Shubz World",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "asar": true,
+    "asarUnpack": [
+      "dist/**",
+      "dist/icons/**"
+    ],
+    "files": [
+      "electron/**/*",
+      "server.js",
+      "dist/**/*",
+      "package.json",
+      "!node_modules/*/{CHANGELOG.md,README.md,README,readme.md,readme}",
+      "!node_modules/*/{test,__tests__,tests,powered-test,example,examples}",
+      "!node_modules/**/*.map",
+      "!uploads/**",
+      "!outputs/**",
+      "!temp_video_jobs/**",
+      "!temp_thumbs/**",
+      "!engine/**",
+      "!release/**",
+      "!docs/**"
+    ],
+    "extraResources": [
+      {
+        "from": "engine",
+        "to": "engine",
+        "filter": [
+          "**/*",
+          "!dlss5-nr/**",
+          "!dlss5-nr",
+          "!**/__pycache__/**"
+        ]
+      },
+      {
+        "from": "public/icons/liftdaframe.ico",
+        "to": "icon.ico"
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "public/icons/liftdaframe.ico",
+      "artifactName": "LiftDaFrame-Setup-${version}.exe",
+      "requestedExecutionLevel": "asInvoker"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "allowElevation": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "LiftDaFrame",
+      "installerIcon": "public/icons/liftdaframe.ico",
+      "uninstallerIcon": "public/icons/liftdaframe.ico",
+      "installerHeaderIcon": "public/icons/liftdaframe.ico",
+      "deleteAppDataOnUninstall": false,
+      "runAfterFinish": true
+    }
+  }
+}

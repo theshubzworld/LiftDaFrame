@@ -1,0 +1,48 @@
+<svg viewBox="0 0 128 128" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="ldf-violet" x1="56" y1="26" x2="112" y2="88" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#A78BFA"/>
+      <stop offset="52%" stop-color="#8B5CF6"/>
+      <stop offset="100%" stop-color="#6D28D9"/>
+    </linearGradient>
+    <linearGradient id="ldf-arrow" x1="56" y1="10" x2="52" y2="114" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#EDE9FE"/>
+      <stop offset="32%" stop-color="#A78BFA"/>
+      <stop offset="100%" stop-color="#7C3AED"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Back / Source frame (charcoal slate, lower-left — raw 30fps input) -->
+  <g transform="translate(-4, 6) rotate(-5 38 74)">
+    <rect x="11" y="44" width="58" height="56" rx="11" fill="#2A2D3A" stroke="#181920" stroke-width="6.5" stroke-linejoin="round"/>
+    <path d="M19 50H61C64 50 66 52 66 55V90" stroke="#4A4F63" stroke-width="2" stroke-linecap="round"/>
+    <!-- Left film sprockets -->
+    <rect x="18" y="53" width="8" height="7" rx="2.2" fill="#FAF5EA"/>
+    <rect x="18" y="68.5" width="8" height="7" rx="2.2" fill="#FAF5EA"/>
+    <rect x="18" y="84" width="8" height="7" rx="2.2" fill="#FAF5EA"/>
+    <!-- Inner subtle source screen -->
+    <rect x="31" y="55" width="29" height="34" rx="5" fill="#1B1D27" stroke="#181920" stroke-width="3.5"/>
+  </g>
+
+  <!-- Elevated / Lifted 4K Hero Frame (warm ivory + Royal Violet screen, upper-right) -->
+  <g transform="translate(4, -4) rotate(4 84 56)">
+    <rect x="48" y="24" width="69" height="68" rx="12" fill="#FAF5EA" stroke="#181920" stroke-width="6.5" stroke-linejoin="round"/>
+    <!-- Right film sprockets -->
+    <rect x="101" y="34" width="8.5" height="7.5" rx="2.2" fill="#181920"/>
+    <rect x="101" y="54" width="8.5" height="7.5" rx="2.2" fill="#181920"/>
+    <rect x="101" y="74" width="8.5" height="7.5" rx="2.2" fill="#181920"/>
+    <!-- Vibrant Royal Violet 4K Viewport -->
+    <rect x="57" y="34" width="38" height="48" rx="6" fill="url(#ldf-violet)" stroke="#181920" stroke-width="4.5" stroke-linejoin="round"/>
+    <!-- Crisp diagonal sheen -->
+    <path d="M62 42L75 39L62 54Z" fill="#EDE9FE" opacity="0.5"/>
+    <!-- Unobstructed crisp play triangle -->
+    <path d="M71 49L86 58L71 67Z" fill="#FAF5EA" stroke="#181920" stroke-width="3.4" stroke-linejoin="round"/>
+  </g>
+
+  <!-- Bold Upward Lift Arrow seated cleanly on the seam between the two frames -->
+  <g>
+    <path d="M43 113C42 93 44 74 50 53L37 55L56 13L72 55L60 53C57 74 55 93 56 113Z" fill="#181920" stroke="#181920" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="M44 110C43 92 45 73 51 51L40 53L56 17L69 53L59 51C56 73 54 92 55 110Z" fill="url(#ldf-arrow)" stroke="#181920" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M55 29L51 99" stroke="#F5F3FF" stroke-width="3.4" stroke-linecap="round" opacity="0.88"/>
+  </g>
+</svg>
